@@ -1,5 +1,5 @@
 from fastapi import FastAPI, WebSocket
-from worker import execute_python_code
+from app.core.executor import execute_python_code
 
 app = FastAPI()
 
