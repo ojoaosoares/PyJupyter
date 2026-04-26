@@ -1,0 +1,38 @@
+# --- Python ---
+# Arquivos de bytecode (o que você comitou por engano)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Ambientes Virtuais
+.venv/
+venv/
+ENV/
+env/
+
+# --- Bibliotecas e Dependências ---
+# Caso use ferramentas que geram pastas de build
+dist/
+build/
+*.egg-info/
+
+# --- Logs e Banco de Dados ---
+# Logs de erro e de execução do Celery/Redis
+*.log
+celerybeat-schedule
+dump.rdb
+
+# --- Variáveis de Ambiente ---
+# Para você não subir suas chaves ou senhas por engano
+.env
+
+# --- IDEs (VS Code / PyCharm) ---
+.vscode/
+.idea/
+
+# --- Sistema Operacional (Linux/macOS) ---
+.DS_Store__pycache__/
+
+
+.git/
