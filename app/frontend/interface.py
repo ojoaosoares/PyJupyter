@@ -27,50 +27,53 @@ st.markdown("""
     """, unsafe_allow_html=True)
 
 st.title("⚡ AsyncPy-Shell Professional IDE")
-st.caption("Ambiente de execução assíncrona isolado via Docker & Celery")
+st.caption("Isolated asynchronous execution environment via Docker & Celery")
 
 col1, col2 = st.columns([0.6, 0.4])
 
 with col1:
-    st.subheader("Editor de Código")
+    st.subheader("Code Editor")
     content = st_monaco(
-        value='print("Olá do ambiente isolado!")\n# Tente um loop infinito para testar o timeout\n# for i in range(10):\n#    print(f"Linha {i}")',
+        value='print("Hello from the isolated environment!")
+# Try an infinite loop to test the timeout
+# for i in range(10):
+#    print(f"Line {i}")',
         height="400px",
         language="python",
         theme="vs-dark",
     )
 
-    execute_btn = st.button("🚀 Executar via WebSocket")
+    execute_btn = st.button("🚀 Execute via WebSocket")
 
 with col2:
-    st.subheader("Terminal de Saída")
+    st.subheader("Output Terminal")
 
     if execute_btn:
         if content:
             try:
                 ws = create_connection("ws://localhost:8000/ws")
 
-                with st.status("Enviando para o Worker...", expanded=True) as status:
+                with st.status("Sending to the Worker...", expanded=True) as status:
                     ws.send(content)
-                    st.write("📦 Código enviado para a fila Redis...")
+                    st.write("📦 Code sent to the Redis queue...")
 
                     result = ws.recv()
-                    status.update(label="Execução Concluída!", state="complete", expanded=False)
+                    status.update(label="Execution Complete!", state="complete", expanded=False)
 
-                st.success("Resposta recebida!")
+                st.success("Response received!")
                 st.code(result, language="bash")
                 ws.close()
 
             except Exception as e:
-                st.error(f"❌ Erro de Conexão: {e}")
+                st.error(f"❌ Connection Error: {e}")
         else:
-            st.warning("⚠️ O editor está vazio.")
+            st.warning("⚠️ The editor is empty.")
     else:
-        st.info("Aguardando execução... O código será processado em um container Docker descartável.")
+        st.info("Awaiting execution... The code will be processed in a disposable Docker container.")
 
 st.markdown("---")
 st.markdown(
     """
-    **Arquitetura:** `Streamlit` → `FastAPI (WebSockets)` → `Redis` → `Celery Worker` → `Docker Container`.
+    **Architecture:** `Streamlit` → `FastAPI (WebSockets)` → `Redis` → `Celery Worker` → `Docker Container`.
     """
 )

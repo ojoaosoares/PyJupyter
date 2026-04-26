@@ -21,4 +21,4 @@ async def websocket_endpoint(websocket: WebSocket):
             await websocket.send_text(result)
 
     except Exception as e:
-        print(f"Conexão encerrada ou erro no socket: {e}")
+        print(f"Connection closed or socket error: {e}")
