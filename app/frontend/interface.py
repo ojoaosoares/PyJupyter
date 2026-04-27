@@ -8,8 +8,8 @@ if not os.path.exists(STORAGE_PATH):
     os.makedirs(STORAGE_PATH)
 
 st.set_page_config(
-    page_title="AsyncPy Shell IDE",
-    page_icon="⚡",
+    page_title="PyJupyter IDE",
+    page_icon=None,
     layout="wide"
 )
 
@@ -31,7 +31,7 @@ st.markdown("""
     </style>
     """, unsafe_allow_html=True)
 
-st.sidebar.title("📁 Workspace Explorer")
+st.sidebar.title("Workspace Explorer")
 st.sidebar.caption("Files uploaded here will be available in /workspace")
 
 uploaded_files = st.sidebar.file_uploader(
@@ -53,12 +53,12 @@ if files:
     for f in files:
         st.sidebar.code(f, language="bash")
     
-    if st.sidebar.button("🗑️ Clear Workspace"):
+    if st.sidebar.button("Clear Workspace"):
         for f in files:
             os.remove(os.path.join(STORAGE_PATH, f))
         st.rerun()
 
-st.title("⚡ AsyncPy-Shell Professional IDE")
+st.title("PyJupyter IDE")
 st.caption("Jupyter-like environment with Persistent Workspace")
 
 col1, col2 = st.columns([0.6, 0.4])
@@ -82,7 +82,7 @@ print(f"Files found: {files}")
         theme="vs-dark",
     )
 
-    execute_btn = st.button("🚀 Execute via WebSocket")
+    execute_btn = st.button("Execute via WebSocket")
 
 with col2:
     st.subheader("Output Terminal")
@@ -94,7 +94,7 @@ with col2:
 
                 with st.status("Running in Workspace...", expanded=True) as status:
                     ws.send(content)
-                    st.write("📦 Code sent to Worker...")
+                    st.write("Code sent to Worker...")
 
                     result = ws.recv()
                     status.update(label="Execution Complete!", state="complete", expanded=False)
@@ -104,9 +104,9 @@ with col2:
                 ws.close()
 
             except Exception as e:
-                st.error(f"❌ Connection Error: {e}")
+                st.error(f"Connection Error: {e}")
         else:
-            st.warning("⚠️ The editor is empty.")
+            st.warning("The editor is empty.")
     else:
         st.info("Files in the sidebar will be mounted at the current directory during execution.")
 

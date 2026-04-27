@@ -26,7 +26,7 @@ def execute_python_code(self, code):
         logger.info(f"Task {task_id} | Security check passed.")
     except Exception as e:
         logger.warning(f"Task {task_id} | Security block: {str(e)}")
-        return f"🔒 Security Block: {str(e)}"
+        return f"Security Block: {str(e)}"
 
     encoded_code = base64.b64encode(code.encode()).decode()
     
@@ -49,7 +49,7 @@ def execute_python_code(self, code):
         else:
             if "Killed" in process.stderr:
                 logger.error(f"Task {task_id} | OOM Kill detected.")
-                return f"❌ Resource Limit Exceeded (Killed)"
+                return f"Resource Limit Exceeded (Killed)"
             
             logger.error(f"Task {task_id} | Pool error: {process.stderr}")
             raise Exception("Pool execution failed")
@@ -79,7 +79,7 @@ def execute_python_code(self, code):
 
         except subprocess.TimeoutExpired:
             logger.critical(f"Task {task_id} | Cold Start Timeout.")
-            return "⏳ Error: Critical timeout reached."
+            return "Error: Critical timeout reached."
         except Exception as critical_e:
             logger.critical(f"Task {task_id} | Engine Error: {str(critical_e)}")
             return f"Critical Engine Error: {str(critical_e)}"
